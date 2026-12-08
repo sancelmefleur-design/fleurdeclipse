@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleur Sancelme</title>
+<meta name="claude:search" content="Page personnelle d'autrice et de podcasteuse qui rassemble les épisodes de ses podcasts, un lien vers sa chaîne YouTube et ses livres publiés avec leurs couvertures, classés par genre avec renvoi vers la librairie en ligne. Bandeau indigo avec une illustration en arche d'une femme sur un rocher dans les vagues, puis sections Écouter, Regarder et Lire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE personnel, chaleureux, une voix qui parle de la vie
+   IDEA un studio de radio du soir où l'on range aussi ses livres : une étagère qui tient micro, écran et volumes
+   PICTURE l'illustration de « Fleur d'éclipse » en arche, à droite du nom
+   COLOUR fond blanc, aubergine profonde dominante, corail en soutien, jaune soleil pour ce qui se clique
+   TYPE DM Serif Display pour les titres, Work Sans pour le texte
+   LAYOUT titre en haut à gauche sur l'aubergine, illustration dessous pleine largeur ; puis trois bandes, une colonne sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110d24);--ink:light-dark(#1e1226,#f4ecf7);--soft:light-dark(#6b5a75,#b9a8c4);--deep:light-dark(#262056,#1a1540);--deepink:#f8f1fb;--coral:light-dark(#e8553a,#ff7a5c);--sun:#ffd23f;--line:light-dark(#e4e0f2,#2c2650);--card:light-dark(#f5f3fc,#1a1633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{background:var(--deep);color:var(--deepink);padding:14px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:0}
+nav a{text-decoration:none;padding:10px 0;display:inline-block}
+nav a:hover,nav a:focus-visible{color:var(--sun)}
+.hero{background:var(--deep);color:var(--deepink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.intro h1{margin-bottom:24px}
+.art{margin:0;justify-self:end;width:min(100%,420px);container-type:inline-size}
+.art img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 24px 48px -24px #000a}
+.art figcaption{font-size:min(13px,2.6cqi);white-space:nowrap;color:#c9bfe6;margin-top:10px;text-align:center}
+.hero h1{font-size:clamp(44px,8vw,88px)}
+.hero p{margin:0;font-size:17px;max-width:46ch;color:#e4d6ec}
+.fig{position:relative;height:clamp(220px,30vw,340px);margin-top:28px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.note{font-size:13px;color:var(--soft);margin:0 0 20px}
+.hero .note{color:#c7b3d3;margin:0}
+.sec-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;margin-bottom:24px}
+.sec-head h2{font-size:clamp(32px,4.4vw,46px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:500 15px "Work Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--deep);background:transparent;color:var(--ink);cursor:pointer}
+:root[data-theme=dark] .tabs button{border-color:#6d4a82}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button{border-color:#6d4a82}}
+.tabs button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.eps{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ep{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.ep time{font-size:14px;color:var(--soft);white-space:nowrap}
+.ep h3{font-size:22px;margin-bottom:4px}
+.ep p{margin:0;color:var(--soft);font-size:15px}
+.ep .show{font-size:13px;font-weight:600;color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:light-dark(#262056,#3b3388);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:not(.ghost):hover{background:light-dark(#3b3388,#4c43a3)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn svg{width:14px;height:14px}
+.dur{font-size:14px;color:var(--soft);white-space:nowrap;margin-right:12px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
+.vid{text-decoration:none;display:block}
+.thumb{aspect-ratio:16/9;border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center}
+.thumb span{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font-size:13px;padding:2px 6px;border-radius:4px}
+.thumb i{width:56px;height:56px;border-radius:50%;background:#fffe;display:grid;place-items:center;transition:transform .2s}
+.vid:hover .thumb i{transform:scale(1.1)}
+.vid h3{font-size:20px;margin:12px 0 4px}
+.vid p{margin:0;font-size:14px;color:var(--soft)}
+.lire{background:var(--card)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:32px}
+.book{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:start}
+.cover{aspect-ratio:2/3;border-radius:2px 6px 6px 2px;padding:12px 10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 #0002,0 8px 18px -10px #0008}
+.cover b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:16px;line-height:1.1}
+.cover small{font-size:13px;opacity:.85}
+.book h3{font-size:24px;margin-bottom:6px}
+.book .meta{font-size:14px;color:var(--soft);margin:0 0 8px}
+.book p{margin:0 0 14px;font-size:15px}
+.book .links{display:flex;flex-wrap:wrap;gap:8px}
+footer{background:var(--deep);color:var(--deepink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer h2{font-size:clamp(28px,3.6vw,40px);max-width:18ch}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+footer .btn.ghost{color:var(--deepink);border-color:#6d4a82}
+footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
+.adult{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+.adult summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:18px}
+.adult summary span{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#7560b8;color:#fff}
+.yt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;text-decoration:none;max-width:900px}
+.yt h3{font-size:clamp(26px,3vw,34px);margin-bottom:6px}.yt p{margin:0 0 16px;color:var(--soft)}
+.yt:hover .thumb i{transform:scale(1.1)}
+.quote{margin:0 0 36px;max-width:60ch}.quote p{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:0 0 8px}.quote cite{font-style:normal;color:var(--soft)}
+.genre{margin:36px 0 16px;font-size:24px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:24px 20px}
+.bk{text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.bk .cover{transition:transform .2s}.bk:hover .cover{transform:translateY(-4px)}
+.cover.img{display:block;width:100%;height:auto;aspect-ratio:148/210;object-fit:cover;padding:0}
+.book{grid-template-columns:140px minmax(0,1fr)}
+.bk em{font-style:normal;font-size:14px;color:var(--soft)}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{justify-self:center;width:min(100%,340px)}}
+@media(max-width:600px){.yt{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.ep{grid-template-columns:minmax(0,1fr)}.ep .act{display:flex;align-items:center;gap:12px}.book{grid-template-columns:88px minmax(0,1fr)}nav ul{gap:0 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.wave{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.wave:nth-of-type(2){animation-delay:.3s}.wave:nth-of-type(3){animation-delay:.6s}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.9}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li></ul></div></nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Fleur d'éclipse</h1>
+      <p>Fleur Sancelme, autrice et voix du podcast « Les Choses de la Vie » : l'amour, les relations et l'épanouissement, à travers des histoires vécues, des mythes et des œuvres. Ici, toutes les publications rassemblées au même endroit.</p>
+    </div>
+    <figure class="art"><img src="banniere.jpg" alt="Illustration : une femme debout sur un rocher battu par les vagues, sous une arche étoilée où vole un papillon de nuit" width="602" height="852"><figcaption>Illustration de Yoann d'Orlandi (pleutre_art) pour « Fleur d'éclipse »</figcaption></figure>
+  </div>
+</header>
+
+<section class="band" id="ecouter">
+  <div class="wrap">
+    <div class="sec-head"><h2>Écouter</h2><div class="tabs" id="tabs"></div></div>
+    <ul class="eps" id="eps"></ul>
+    <p style="margin-top:20px"><a class="btn ghost" href="https://podcasters.spotify.com/pod/show/leschosesdelavie" rel="noopener">Tous les épisodes</a></p>
+    <details class="adult"><summary><b>Explicite !</b>, pour s'endormir sous les étoiles <span>Pour adultes</span></summary>
+      <p class="note">Récits intimes et sensuels sur les émotions, le désir et les rencontres.</p>
+      <ul class="eps" id="eps2"></ul>
+      <p style="margin-top:20px"><a class="btn ghost" href="https://podcasters.spotify.com/pod/show/fleur-sancelme" rel="noopener">Tous les épisodes</a></p>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="regarder" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Regarder</h2></div>
+    <a class="yt" href="https://www.youtube.com/@Fleur.leschosesdelavie" rel="noopener"><div class="thumb" style="background:#262056 url(banniere.jpg) center 15%/cover no-repeat"><i><svg viewBox="0 0 14 14" width="22" height="22" style="color:#2b1638;margin-left:3px"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg></i></div><div><h3>Fleur, Les choses de la vie</h3><p>La chaîne YouTube : @Fleur.leschosesdelavie</p><span class="btn">Voir les vidéos</span></div></a>
+    <div class="vids" id="vids" style="margin-top:32px"></div>
+  </div>
+</section>
+
+<section class="band lire" id="lire">
+  <div class="wrap">
+    <div class="sec-head"><h2>Lire</h2><a class="btn ghost" href="https://www.thebookedition.com/fr/74996_fleur-sancelme" rel="noopener">Tous mes livres chez TheBookEdition</a></div>
+    <blockquote class="quote"><p>« Je m’appelais Ha Thi Trang Nguyen. J’avais cinq ans, une cicatrice sur la joue et une langue que j’allais perdre. »</p><cite>Respirer la vie</cite></blockquote>
+    <div class="books" id="books"></div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Écouter, regarder, lire : à toi de choisir</h2>
+    <ul>
+      <li><a class="btn" href="https://podcasters.spotify.com/pod/show/leschosesdelavie" rel="noopener">Le podcast</a></li>
+      <li><a class="btn ghost" href="https://www.youtube.com/@Fleur.leschosesdelavie" rel="noopener">YouTube</a></li>
+      <li><a class="btn ghost" href="https://www.thebookedition.com/fr/74996_fleur-sancelme" rel="noopener">Les livres</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{const [y,m,j]=d.split('-').map(Number);return new Date(y,m-1,j).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})};
+const play='<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg>';
+
+const shows=['Les Choses de la Vie'];
+const eps=[
+ {s:0,d:'2026-12-07',t:'Apprendre l\'italien facile : se saluer',x:'Saluer, se présenter et prendre des nouvelles en italien.',m:'3 min',u:'https://podcasters.spotify.com/pod/show/leschosesdelavie/episodes/Apprendre-lItalien-facile--se-saluer-e3sc5tu'},
+ {s:0,d:'2026-12-06',t:'Apprendre l\'italien facile : les sons',x:'La prononciation italienne, des « gli » et « gn » aux doubles consonnes.',m:'3 min',u:'https://podcasters.spotify.com/pod/show/leschosesdelavie/episodes/Apprendre-lItalien-facile--les-sons-e3sc5sr'},
+ {s:0,d:'2026-12-05',t:'Trouver sa place de beau-parent',x:'Quelle place prendre auprès d\'un partenaire qui a des enfants.',m:'6 min',u:'https://podcasters.spotify.com/pod/show/leschosesdelavie/episodes/Trouver-sa-place-de-beau-parent-e3s9904'},
+ {s:0,d:'2026-12-04',t:'Savoir dire non',x:'L\'art de poser ses limites.',m:'6 min',u:'https://podcasters.spotify.com/pod/show/leschosesdelavie/episodes/Savoir-dire-non-e3s98v2'},
+ {s:0,d:'2026-12-03',t:'L\'amitié après 30 ans',x:'Comment l\'amitié évolue à l\'âge adulte.',m:'6 min',u:'https://podcasters.spotify.com/pod/show/leschosesdelavie/episodes/Lamiti-aprs-30-ans-e3s98ub'},
+ {s:0,d:'2026-12-02',t:'Chez soi, c\'est quoi ?',x:'Ce que signifie se sentir chez soi.',m:'6 min',u:'https://podcasters.spotify.com/pod/show/leschosesdelavie/episodes/Chez-soi--cest-quoi-e3s98t2'}
+];
+const eps2=[
+ {d:'2026-08-26',t:'La robe fleurie',m:'8 min',u:'https://podcasters.spotify.com/pod/show/fleur-sancelme/episodes/La-robe-fleurie-e3lonv3'},
+ {d:'2026-08-19',t:'Le saxophoniste',m:'5 min',u:'https://podcasters.spotify.com/pod/show/fleur-sancelme/episodes/Le-saxophoniste-e3lonut'},
+ {d:'2026-08-12',t:'La plage',m:'11 min',u:'https://podcasters.spotify.com/pod/show/fleur-sancelme/episodes/La-plage-e3lontc'},
+ {d:'2026-08-05',t:'La galerie',m:'6 min',u:'https://podcasters.spotify.com/pod/show/fleur-sancelme/episodes/La-galerie-e3lonsp'}
+];
+const tabs=document.getElementById('tabs');tabs.remove();
+const row=e=>`<li class="ep"><time datetime="${esc(e.d)}">${esc(fmt(e.d))}</time><div><h3>${esc(e.t)}</h3>${e.x?`<p>${esc(e.x)}</p>`:''}</div><div class="act"><span class="dur">${esc(e.m)}</span><a class="btn" href="${esc(e.u)}" rel="noopener">${play}Écouter</a></div></li>`;
+document.getElementById('eps').innerHTML=eps.map(row).join('');
+document.getElementById('eps2').innerHTML=eps2.map(row).join('');
+const vidRow=v=>`<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" rel="noopener"><div class="thumb" style="background:#262056 url('https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg') center/cover"><i><svg viewBox="0 0 14 14" width="18" height="18" style="color:#262056;margin-left:3px"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg></i></div><h3>${esc(v.t)}</h3><p>${esc(fmt(v.d))}</p></a>`;
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(!d)return;
+ if(d.eps&&d.eps.length)document.getElementById('eps').innerHTML=d.eps.map(row).join('');
+ if(d.eps2&&d.eps2.length)document.getElementById('eps2').innerHTML=d.eps2.map(row).join('');
+ if(d.vids&&d.vids.length)document.getElementById('vids').innerHTML=d.vids.map(vidRow).join('');
+}).catch(()=>{});
+
+const B='https://www.thebookedition.com/fr/';
+const X={
+ 'Neuf mondes pour te retrouver':['neufmondes','« Si l\'on respecte la manière dont comptent les mondes, j\'ai trois mille ans. Mon corps en a trente-sept. » Svelja devait partir six jours. Il a traversé neuf mondes.'],
+ 'Le devoir d\'aimer':['devoir','Il y a un livre vert qui reste fermé sur l\'accoudoir. Un sifflet d\'arbitre qui ne siffle plus. Un roman à plusieurs voix, inspiré de faits réels.'],
+ 'Tombée d\'amour à la montagne':['montagne','Océane a trente ans et le cœur encore froissé. Pour Noël, sur un coup de tête, elle loue un petit chalet dans le Capcir. Une comédie romantique pleine de neige, de rires et de tendresse.'],
+ 'Rizières':['rizieres','Joana a vingt-neuf ans. Adoptée au Vietnam à huit mois, elle ne sait rien de ses origines. Un roman sur les racines, entre deux terres et deux mères.'],
+ 'Respirer la vie':['respirer','Ce livre est la mémoire de ce voyage, géographique mais aussi intérieur. J\'ai grandi entre deux terres, deux noms, deux vies, et j\'ai choisi de les tenir ensemble plutôt que de trancher.'],
+ 'Écume de mes jours':['ecume','Un cœur rouge déposé devant la porte de deux garçons allemands, un saucisson rendu à la mer, une lettre glissée au pied d\'un Bouddha : quand la vague se retire, il reste l\'écume.'],
+ 'Vagues d\'instants':['vagues','Une odeur de crêpe, un ballon dans une cour d\'école, la neige à travers mes sandales : mes souvenirs reviennent par vagues.'],
+ 'Les choses de la vie':['choses','Qui es-tu, vraiment ? Quel souvenir aimerais-tu revivre, quel rêve repousses-tu à « un jour » ? Plus de cent questions pour se connaître, se souvenir, s\'ouvrir aux autres et se projeter.'],
+ 'Voir clair pour mieux décider':['voirclair','Changer de travail, partir, rester, te reconvertir… Ce carnet ne te dira pas quoi choisir : il t\'aide à entendre ce que tu sais déjà.'],
+ 'On s\'est aimés':['onsestaimes','Il y a eu un p\'tit carnet gris parti dans le désert, des colis emballés avec émotion, neuf minutes de voix au téléphone. Tome 1.'],
+ 'On va s\'aimer':['onvasaimer','Après la tempête, j\'ai dû réapprendre. Réapprendre à me faire confiance, à hésiter, à frissonner comme au premier jour. Tome 2.'],
+ 'Fleur d\'éclipse':['eclipse','Cinq années de mots, du printemps 2021 à l\'automne 2026. Des poèmes écrits seule, d\'autres reçus, d\'autres tissés à quatre mains, quand la prose ne suffisait plus.'],
+ 'À l\'aube d\'un nouveau départ':['aube','Des chansons écrites seule ou à quatre mains, sur des airs celtiques et folk. Un amour qui ne brûle pas tout sur son passage, mais qui ouvre un sentier, pas à pas.','Avec Erik'],
+ 'Roadtrip en van aux 4 coins de France':['roadtrip','Pendant cinq ans, j\'ai sillonné la France en van, de la Lorraine au Var. Un carnet de route sincère et plein d\'humour, pour celles et ceux qui rêvent de partir.']
+};
+const genres=[
+ ['Romans',['#e8553a'],[['Neuf mondes pour te retrouver','neuf-mondes-pour-te-retrouver-p-440776','20 €'],['Le devoir d\'aimer','le-devoir-d-aimer-p-437439','15 €'],['Tombée d\'amour à la montagne','tombee-d-amour-a-la-montagne-p-437242','15 €'],['Rizières','rizieres-p-437040','15 €']]],
+ ['Récits de vie',['#2b1638'],[['Respirer la vie','respirer-la-vie-p-436818','15 €'],['Vagues d\'instants','vagues-d-instants-p-438204','15 €'],['Écume de mes jours','ecume-de-mes-jours-p-439988','15 €']]],
+ ['Épanouissement personnel',['#6d4a82'],[['Les choses de la vie','les-choses-de-la-vie-p-437919','15 €'],['Voir clair pour mieux décider','voir-clair-pour-mieux-decider-p-439539','15 €']]],
+ ['Poésie et chansons',['#e8553a'],[['Fleur d\'éclipse','fleur-d-eclipse-p-437492','6 €'],['On s\'est aimés','on-s-est-aimes-p-437813','6 €'],['On va s\'aimer','on-va-s-aimer-p-437815','6 €'],['À l\'aube d\'un nouveau départ','a-l-aube-d-un-nouveau-depart-p-437502','6 €']]],
+ ['Carnet de voyage',['#c2410c'],[['Roadtrip en van aux 4 coins de France','roadtrip-en-van-aux-4-coins-de-france-p-437916','15 €']]]
+];
+const cov=(t,c)=>X[t]?`<img class="cover img" src="couv/${X[t][0]}.jpg" alt="Couverture de ${esc(t)}" loading="lazy">`:`<div class="cover" style="background:${c}"><b>${esc(t)}</b><small>Fleur Sancelme</small></div>`;
+document.getElementById('books').outerHTML=genres.map(([g,cs,l])=>{
+ const f=l.filter(b=>X[b[0]]),r=l.filter(b=>!X[b[0]]);
+ return `<h3 class="genre">${esc(g)}</h3>`+
+ (f.length?`<div class="books">${f.map(([t,p,pr])=>`<article class="book"><a href="${B}${esc(p)}.html" rel="noopener">${cov(t)}</a><div><h3>${esc(t)}</h3><p class="meta">${X[t][2]?esc(X[t][2])+', ':''}${esc(pr)}</p><p>${esc(X[t][1])}</p><div class="links"><a class="btn" href="${B}${esc(p)}.html" rel="noopener">Commander</a></div></div></article>`).join('')}</div>`:'')+
+ (r.length?`<div class="shelf"${f.length?' style="margin-top:28px"':''}>${r.map(([t,p,pr],i)=>`<a class="bk" href="${B}${esc(p)}.html" rel="noopener">${cov(t,cs[(i+f.length)%cs.length])}<em>${esc(pr)}</em></a>`).join('')}</div>`:'');
+}).join('');
+
+
+}
+</script>
+</body>
+</html>
