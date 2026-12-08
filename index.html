@@ -116,6 +116,8 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 [hidden]{display:none!important}
 .foot2{margin-top:32px;padding-top:16px;border-top:1px solid #ffffff2e;font-size:14px;color:#c9bfe6;gap:8px 32px}
 .foot2 p{margin:0}.foot2 a{color:#fff}
+.tog{all:unset;cursor:pointer}.tog span{display:inline-block;font-size:.6em;vertical-align:middle;transition:transform .2s}.tog[aria-expanded=true] span{transform:rotate(90deg)}.tog:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+.doc .btn{white-space:normal;max-width:100%;text-align:center}.doc .links{display:flex;flex-wrap:wrap;gap:8px}
 .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:28px 24px}
 .doc{text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .doc .btn{align-self:flex-start}
@@ -292,7 +294,8 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 
 <section class="band" id="sante" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Myasthénie</h2><p class="note" style="margin:8px 0 0">Mes publications et des ressources utiles.</p></div><a class="btn" href="https://www.youtube.com/@AssociationAMIS" rel="noopener">La chaîne YouTube de l'AMIS</a></div>
+    <div class="sec-head"><div><h2><button type="button" class="tog" aria-expanded="false" aria-controls="sante-corps">Myasthénie <span aria-hidden="true">▸</span></button></h2><p class="note" style="margin:8px 0 0">Mes publications et des ressources utiles.</p></div><a class="btn" href="https://www.youtube.com/@AssociationAMIS" rel="noopener">La chaîne YouTube de l'AMIS</a></div>
+    <div id="sante-corps" hidden>
     <p class="intro-sante" style="max-width:760px;margin:0 0 24px">L'<b>AMIS</b> (Association des Myasthéniques Isolés et Solidaires) est née en 2007, dans le prolongement du site myasthenie.com lancé en 2004 par Roland Bonnier. Reconnue d'intérêt général depuis 2014, elle accompagne les personnes atteintes de myasthénie et leurs proches, défend leurs droits et soutient la recherche. Elle anime un forum, un site d'information sans publicité, des vidéos et des brochures, tient à jour la liste des médicaments contre-indiqués et réunit plus de 2 000 membres dans l'espace francophone. J'ai été membre de son conseil pendant près de 11 ans. Aujourd'hui, je ne suis plus bénévole, mais je continue à mettre en avant leurs travaux.</p>
     <div class="docs">
       <a class="doc" href="https://www.linkedin.com/feed/update/urn:li:activity:7433581632261091328/" rel="noopener"><div><h3>« Comprendre la myasthénie », saison 4</h3><p class="meta">LinkedIn, 28 février 2026</p><p>Les deux dernières vidéos de la série, à l'initiative des AMIS, réalisées par le Studio de l'éphémère (Hugo Lalisse), en collaboration avec le CHU de Lille.</p></div><span class="btn">Voir la publication</span></a>
@@ -302,6 +305,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
       <a class="doc" href="https://www.myasthenie.fr/" rel="noopener"><div><h3>myasthenie.fr</h3><p class="meta">Ressource</p></div><span class="btn">Visiter le site</span></a>
       <a class="doc" href="https://www.myasthenie.com/app.php/portal" rel="noopener"><div><h3>myasthenie.com</h3><p class="meta">Ressource</p></div><span class="btn">Visiter le site</span></a>
       <a class="doc" href="https://myasthenie-outils.fr/association-myasthenie-accompagnement-quotidien/" rel="noopener"><div><h3>Association et myasthénie : accompagnement quotidien</h3><p class="meta">AMIS</p></div><span class="btn">Visiter le site</span></a>
+    </div>
     </div>
   </div>
 </section>
@@ -462,5 +466,6 @@ render();
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;const r=b.closest('.book').querySelector('.resume');const o=r.hidden;r.hidden=!o;b.closest('.book').classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Masquer le résumé':'Résumé détaillé'})</script>
 <script>document.querySelectorAll('[data-apercu]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.apercu);d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden);b.textContent=d.hidden?'Aperçu':'Masquer l\'aperçu'}))</script>
+<script>document.querySelectorAll('.tog').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.getAttribute('aria-controls'));c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}));document.querySelectorAll('a[href="#sante"]').forEach(l=>l.addEventListener('click',()=>{const b=document.querySelector('#sante .tog');if(b.getAttribute('aria-expanded')=='false')b.click()}))</script>
 </body>
 </html>
