@@ -29,6 +29,7 @@ nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22p
 nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:0}
 nav a{text-decoration:none;padding:10px 0;display:inline-block}
 nav a:hover,nav a:focus-visible{color:var(--sun)}
+nav .grp{position:relative}nav .sub{display:none;position:absolute;top:100%;left:-14px;z-index:60;flex-direction:column;flex-wrap:nowrap;gap:0;min-width:180px;padding:6px 14px;background:var(--deep);border-radius:0 0 10px 10px;box-shadow:0 10px 24px rgba(0,0,0,.25)}nav .sub{text-align:left}nav .sub a{padding:8px 0;white-space:nowrap}nav .grp:hover .sub,nav .grp:focus-within .sub{display:flex}
 .hero{background:var(--deep);color:var(--deepink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:center}
 .intro h1{margin-bottom:24px}
@@ -154,7 +155,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#qui">Qui suis-je</a></li><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li><li><a href="#feuilleter">Feuilleter</a></li><li><a href="#interventions">Interventions</a></li><li><a href="#manger">Manger mieux</a></li><li><a href="#budget">Budget</a></li><li><a href="#sante">Myasthénie</a></li><li><a href="#faq">FAQ</a></li></ul></div></nav>
+<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#qui">Qui suis-je</a></li><li class="grp"><a href="#ecouter">Créer <span aria-hidden="true">▾</span></a><ul class="sub"><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li></ul></li><li class="grp"><a href="#feuilleter">Agir <span aria-hidden="true">▾</span></a><ul class="sub"><li><a href="#feuilleter">Feuilleter</a></li><li><a href="#interventions">Interventions</a></li></ul></li><li class="grp"><a href="#manger">Partager <span aria-hidden="true">▾</span></a><ul class="sub"><li><a href="#manger">Manger mieux</a></li><li><a href="#budget">Budget</a></li><li><a href="#sante">Myasthénie</a></li></ul></li><li><a href="#faq">FAQ</a></li></ul></div></nav>
 
 <header class="band hero">
   <div class="wrap">
@@ -268,7 +269,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
       <p>Ce tableau sert à composer facilement un plat complet et équilibré, sans avoir besoin de suivre une recette. Chaque colonne correspond à une famille d'aliments : féculents, légumes, protéines végétales, élément gras ou crémeux, élément fort en goût, épices. On y ajoute si on veut un accompagnement, une viande ou un poisson, et une boisson. Il suffit de piocher dans chaque colonne en suivant la consigne indiquée en haut (un seul aliment, ou plusieurs), et le tout forme un repas qui apporte de l'énergie, des fibres, des protéines et du goût.</p>
       <p>C'est pratique quand on manque d'idées, pour cuisiner avec ce qu'il reste dans le frigo, ou pour varier ses menus de la semaine sans se prendre la tête. Par exemple : riz, carottes et courgettes, lentilles corail, lait de coco, une touche de miel, curcuma et cumin, et on obtient un curry doux.</p>
     </div>
-    <div class="links" style="margin-top:16px"><button type="button" class="btn ghost" id="apercu-btn" aria-expanded="false">Aperçu</button><a class="btn" href="fiches/plats-tout-public.pdf" download="Plats tout public.pdf">Télécharger le tableau (PDF)</a></div>
+    <div class="links" style="margin-top:16px"><button type="button" class="btn ghost" data-apercu="apercu" aria-expanded="false">Aperçu</button><a class="btn" href="fiches/plats-tout-public.pdf" download="Plats tout public.pdf">Télécharger le tableau (PDF)</a></div>
     <div id="apercu" hidden style="margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="fiches/plats-tout-public.jpg" alt="Tableau pour composer un plat équilibré : une colonne par famille d'aliments" loading="lazy" style="display:block;width:100%;height:auto"></div>
   </div>
 </section>
@@ -284,7 +285,8 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
       <details><summary>Ce que dit la synthèse</summary><ul><li>Résultat locatif : loyers perçus moins toutes les charges des biens loués. S'il est positif, les biens s'autofinancent.</li><li>Reste avant épargne : ce que le mois dégage une fois toutes les dépenses payées.</li><li>Reste après épargne programmée : ce qui reste sur le compte courant après les versements sur les placements. En rouge, le compte baisse ce mois là.</li><li>Épargne réelle du mois et taux d'épargne : ce qui a vraiment été mis de côté, rapporté aux revenus. Un taux de 10 à 20 % est un repère courant.</li></ul></details>
       <details><summary>Trois pièges à éviter</summary><ul><li>Ne pas compter comme un revenu l'argent qu'on retire de son livret pour payer une grosse dépense. Il se saisit en négatif sur la ligne « Reprises sur l'épargne » : sinon, l'épargne de l'année paraît plus élevée qu'elle n'est.</li><li>Pour l'énergie, saisir le montant de l'échéancier, puis la facture de régularisation annuelle sur sa propre ligne (en négatif si c'est un remboursement).</li><li>Penser aux dépenses exceptionnelles déjà connues : travaux votés en copropriété, solde d'impôt de septembre, taxe foncière d'octobre. Et garder une petite provision « Imprévus » chaque mois.</li></ul></details>
     </div>
-    <div class="links" style="margin-top:16px"><a class="btn" href="fiches/budget-2027-vierge.xlsx" download="Budget 2027 vierge.xlsx">Télécharger le tableau (Excel)</a></div>
+    <div class="links" style="margin-top:16px"><button type="button" class="btn ghost" data-apercu="apercu-budget" aria-expanded="false">Aperçu</button><a class="btn" href="fiches/budget-2027-vierge.xlsx" download="Budget 2027 vierge.xlsx">Télécharger le tableau (Excel)</a></div>
+    <div id="apercu-budget" hidden style="margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:auto;background:#fff"><img src="fiches/budget-2027-apercu.jpg" alt="Aperçu du tableau de budget 2027 : une ligne par poste, deux colonnes Prévu et Réel par mois, puis les totaux et la synthèse" loading="lazy" style="display:block;width:100%;min-width:900px;height:auto"></div>
   </div>
 </section>
 
@@ -458,6 +460,6 @@ render();
 }
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;const r=b.closest('.book').querySelector('.resume');const o=r.hidden;r.hidden=!o;b.closest('.book').classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Masquer le résumé':'Résumé détaillé'})</script>
-<script>document.getElementById('apercu-btn').addEventListener('click',e=>{const d=document.getElementById('apercu');d.hidden=!d.hidden;e.target.setAttribute('aria-expanded',!d.hidden);e.target.textContent=d.hidden?'Aperçu':'Masquer l\'aperçu'})</script>
+<script>document.querySelectorAll('[data-apercu]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.apercu);d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden);b.textContent=d.hidden?'Aperçu':'Masquer l\'aperçu'}))</script>
 </body>
 </html>
