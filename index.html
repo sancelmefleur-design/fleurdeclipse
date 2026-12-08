@@ -109,6 +109,8 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 [hidden]{display:none!important}
 .foot2{margin-top:32px;padding-top:16px;border-top:1px solid #ffffff2e;font-size:14px;color:#c9bfe6;gap:8px 32px}
 .foot2 p{margin:0}.foot2 a{color:#fff}
+.cala{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.cala h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:8px}.cala p{margin:0;color:var(--soft)}
 @media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{justify-self:center;width:min(100%,340px)}}
 @media(max-width:600px){.yt{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.ep{grid-template-columns:minmax(0,1fr)}.ep .act{display:flex;align-items:center;gap:12px}.book{grid-template-columns:88px minmax(0,1fr)}nav ul{gap:0 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -118,7 +120,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li></ul></div></nav>
+<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li><li><a href="#feuilleter">Feuilleter</a></li></ul></div></nav>
 
 <header class="band hero">
   <div class="wrap">
@@ -162,6 +164,13 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
     <div class="sec-head"><h2>Lire</h2><a class="btn ghost" href="https://www.thebookedition.com/fr/74996_fleur-sancelme" rel="noopener">Tous mes livres chez TheBookEdition</a></div>
     <blockquote class="quote"><p>« Je m’appelais Ha Thi Trang Nguyen. J’avais cinq ans, une cicatrice sur la joue et une langue que j’allais perdre. »</p><cite>Respirer la vie</cite></blockquote>
     <div class="books" id="books"></div>
+  </div>
+</section>
+
+<section class="band" id="feuilleter">
+  <div class="wrap cala">
+    <div><h2>Feuilleter</h2><p>Mes autres publications, à lire en ligne sur Calaméo.</p></div>
+    <a class="btn" href="https://www.calameo.com/accounts/4571855" rel="noopener">Voir mes publications Calaméo</a>
   </div>
 </section>
 
