@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fleur Sancelme</title>
-<meta name="claude:search" content="Page personnelle d'autrice et de podcasteuse qui rassemble les épisodes de ses podcasts, un lien vers sa chaîne YouTube et ses livres publiés avec leurs couvertures, classés par genre avec renvoi vers la librairie en ligne. Barre de recherche par mots clés. Bandeau indigo avec une illustration en arche d'une femme sur un rocher dans les vagues, puis sections Écouter, Regarder et Lire.">
+<meta name="claude:search" content="Page personnelle d'autrice et de podcasteuse qui rassemble les épisodes de ses podcasts, un lien vers sa chaîne YouTube et ses livres publiés avec leurs couvertures, classés par genre avec renvoi vers la librairie en ligne. Barre de recherche par mots clés, questions fréquentes et formulaire de contact. Bandeau indigo avec une illustration en arche d'une femme sur un rocher dans les vagues, puis sections Écouter, Regarder et Lire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
@@ -114,6 +114,20 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 .dcov{aspect-ratio:3/4;border-radius:4px;background:linear-gradient(160deg,#c9bfe6,#262056) center/cover no-repeat;box-shadow:0 8px 18px -10px #0008;transition:transform .2s}
 .doc:hover .dcov{transform:translateY(-4px)}
 .doc h3{font-size:20px;margin-bottom:4px}.doc p{margin:0 0 6px;font-size:14px;color:var(--soft)}
+.faq{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 56px;align-items:start}
+.faq h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:20px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.faq details p{margin:0 0 14px;color:var(--soft)}
+.form{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.form h3{font-size:28px;margin-bottom:12px}
+.form label{font-weight:600;font-size:15px;margin:12px 0 6px}
+.form input,.form select,.form textarea{font:16px "Work Sans",sans-serif;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:3px solid #7560b8;outline-offset:1px}
+.form .btn{margin-top:20px;align-self:flex-start;border:0;font:600 16px "Work Sans",sans-serif;cursor:pointer}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.form .ok{background:#7560b8;color:#fff;padding:12px 14px;border-radius:8px;margin:0 0 8px}
+@media(max-width:720px){.faq{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{justify-self:center;width:min(100%,340px)}}
 @media(max-width:600px){.yt{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.ep{grid-template-columns:minmax(0,1fr)}.ep .act{display:flex;align-items:center;gap:12px}.book{grid-template-columns:88px minmax(0,1fr)}nav ul{gap:0 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -123,7 +137,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li><li><a href="#feuilleter">Feuilleter</a></li></ul></div></nav>
+<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li><li><a href="#feuilleter">Feuilleter</a></li><li><a href="#faq">FAQ</a></li></ul></div></nav>
 
 <header class="band hero">
   <div class="wrap">
@@ -174,6 +188,33 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
   <div class="wrap">
     <div class="sec-head"><div><h2>Feuilleter</h2><p class="note" style="margin:8px 0 0">Architecture et territoires : mes travaux, à lire en ligne sur Calaméo.</p></div><a class="btn ghost" href="https://www.calameo.com/accounts/4571855" rel="noopener">Toutes mes publications Calaméo</a></div>
     <div class="docs"><a class="doc" href="https://www.calameo.com/books/0045718558cb55f7702d6" rel="noopener"><div class="dcov" style="background-image:url('https://www.calameo.com/books/social/cover/0045718558cb55f7702d6')"></div><div><h3>Book d&#x27;architecte</h3><p class="meta">2018, 31 p.</p><p>Mes projets et références, Fleur Sancelme, architecte D.E.</p></div></a><a class="doc" href="https://www.calameo.com/books/004571855c9e4c51380ec" rel="noopener"><div class="dcov" style="background-image:url('https://www.calameo.com/books/social/cover/004571855c9e4c51380ec')"></div><div><h3>Perspectives d&#x27;ambiances</h3><p class="meta">2017, 16 p.</p><p>Projet de fin d&#x27;études (M2 ETEH, ENSACF) : le centre de formation La Traversée, au Rozier-Coren.</p></div></a><a class="doc" href="https://www.calameo.com/books/0045718550a5841cd809e" rel="noopener"><div class="dcov" style="background-image:url('https://www.calameo.com/books/social/cover/0045718550a5841cd809e')"></div><div><h3>Architectes et promoteurs</h3><p class="meta">2017, 174 p.</p><p>Mémoire de master : comment la négociation entre architectes et promoteurs pèse sur la qualité des logements contemporains.</p></div></a><a class="doc" href="https://www.calameo.com/books/0045718551b917b0d6cf0" rel="noopener"><div class="dcov" style="background-image:url('https://www.calameo.com/books/social/cover/0045718551b917b0d6cf0')"></div><div><h3>La co-conception en architecture</h3><p class="meta">2017, 34 p.</p><p>Mémoire de recherche, à partir du centre de ressources d&#x27;un CFA au Rozier-Coren.</p></div></a><a class="doc" href="https://www.calameo.com/books/004571855bf65430841da" rel="noopener"><div class="dcov" style="background-image:url('https://www.calameo.com/books/social/cover/004571855bf65430841da')"></div><div><h3>Villes petites et moyennes</h3><p class="meta">2018, 114 p.</p><p>Rapport de stage (M2 GTDL) à La Motrice, paysage et urbanisme : études et projets d&#x27;aménagement.</p></div></a></div>
+  </div>
+</section>
+
+<section class="band lire" id="faq">
+  <div class="wrap faq">
+    <div>
+      <h2>Questions fréquentes</h2>
+      <details><summary>Où acheter tes livres ?</summary><p>Tous mes livres sont en vente chez <a href="https://www.thebookedition.com/fr/74996_fleur-sancelme" rel="noopener">TheBookEdition</a>. Chaque couverture de la rubrique « Lire » mène directement à sa fiche.</p></details>
+      <details><summary>Où écouter le podcast ?</summary><p>Les épisodes de « Les Choses de la Vie » sont sur <a href="https://podcasters.spotify.com/pod/show/leschosesdelavie" rel="noopener">Spotify</a>, et les plus récents s'affichent ici dans la rubrique « Écouter ».</p></details>
+      <details><summary>Le site est-il à jour ?</summary><p>Les nouveaux épisodes et les nouvelles vidéos apparaissent automatiquement chaque matin. Les livres sont ajoutés à chaque parution.</p></details>
+      <details><summary>Je veux proposer un sujet, une invitation ou une rencontre.</summary><p>Avec plaisir : écris-moi avec ce formulaire.</p></details>
+    </div>
+    <form class="form" id="form" action="https://formsubmit.co/tomtomchoufleur@gmail.com" method="POST">
+      <h3>M'écrire</h3>
+      <p class="ok" id="merci" hidden>Merci, ton message est bien parti. Je te réponds dès que possible.</p>
+      <label for="f-nom">Nom</label><input id="f-nom" name="Nom" required autocomplete="name">
+      <label for="f-mail">Adresse mail</label><input id="f-mail" type="email" name="email" required autocomplete="email">
+      <label for="f-objet">Objet</label>
+      <select id="f-objet" name="Objet" required><option value="">Choisir…</option><option>Question sur un livre</option><option>Le podcast</option><option>Invitation, rencontre, intervention</option><option>Architecture et territoires</option><option>Autre</option></select>
+      <label for="f-msg">Message</label><textarea id="f-msg" name="Message" rows="6" required></textarea>
+      <input type="hidden" name="_subject" value="fleurdeclipse.com : nouveau message" id="f-subj">
+      <input type="hidden" name="_next" value="https://fleurdeclipse.com/#merci">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Envoyer</button>
+    </form>
   </div>
 </section>
 
@@ -235,6 +276,8 @@ const render=()=>{
  qn.textContent=on?`${a.length+b.length} épisode${a.length+b.length>1?'s':''}, ${v.length} vidéo${v.length>1?'s':''}, ${nl} livre${nl>1?'s':''}`:'';
 };
 qi.addEventListener('input',render);
+if(location.hash==='#merci'){document.getElementById('merci').hidden=false;document.getElementById('faq').scrollIntoView()}
+const fo=document.getElementById('f-objet');fo.addEventListener('change',()=>{document.getElementById('f-subj').value='fleurdeclipse.com : '+(fo.value||'nouveau message')});
 fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d)return;
  if(d.eps&&d.eps.length)E=d.eps;
