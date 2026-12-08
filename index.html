@@ -278,13 +278,13 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 
 <section class="band" id="manger" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Manger mieux</h2><p class="note" style="margin:8px 0 0">Composer un plat équilibré, sans recette.</p></div><a class="btn" href="fiches/plats-tout-public.pdf" download="Plats tout public.pdf">Télécharger le tableau (PDF)</a></div>
+    <div class="sec-head"><div><h2>Manger mieux</h2><p class="note" style="margin:8px 0 0">Composer un plat équilibré, sans recette.</p></div></div>
     <div style="max-width:760px">
       <p>Ce tableau sert à composer facilement un plat complet et équilibré, sans avoir besoin de suivre une recette. Chaque colonne correspond à une famille d'aliments : féculents, légumes, protéines végétales, élément gras ou crémeux, élément fort en goût, épices. On y ajoute si on veut un accompagnement, une viande ou un poisson, et une boisson. Il suffit de piocher dans chaque colonne en suivant la consigne indiquée en haut (un seul aliment, ou plusieurs), et le tout forme un repas qui apporte de l'énergie, des fibres, des protéines et du goût.</p>
       <p>C'est pratique quand on manque d'idées, pour cuisiner avec ce qu'il reste dans le frigo, ou pour varier ses menus de la semaine sans se prendre la tête. Par exemple : riz, carottes et courgettes, lentilles corail, lait de coco, une touche de miel, curcuma et cumin, et on obtient un curry doux.</p>
     </div>
-    <a href="fiches/plats-tout-public.pdf" rel="noopener" style="display:block;margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="fiches/plats-tout-public.jpg" alt="Tableau pour composer un plat équilibré : une colonne par famille d'aliments" loading="lazy" style="display:block;width:100%;height:auto"></a>
-    <div class="links" style="margin-top:16px"><a class="btn" href="fiches/plats-tout-public.pdf" download="Plats tout public.pdf">Télécharger le tableau (PDF)</a></div>
+    <div class="links" style="margin-top:16px"><button type="button" class="btn ghost" id="apercu-btn" aria-expanded="false">Aperçu</button><a class="btn" href="fiches/plats-tout-public.pdf" download="Plats tout public.pdf">Télécharger le tableau (PDF)</a></div>
+    <div id="apercu" hidden style="margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="fiches/plats-tout-public.jpg" alt="Tableau pour composer un plat équilibré : une colonne par famille d'aliments" loading="lazy" style="display:block;width:100%;height:auto"></div>
   </div>
 </section>
 
@@ -442,5 +442,6 @@ render();
 }
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;const r=b.closest('.book').querySelector('.resume');const o=r.hidden;r.hidden=!o;b.closest('.book').classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Masquer le résumé':'Résumé détaillé'})</script>
+<script>document.getElementById('apercu-btn').addEventListener('click',e=>{const d=document.getElementById('apercu');d.hidden=!d.hidden;e.target.setAttribute('aria-expanded',!d.hidden);e.target.textContent=d.hidden?'Aperçu':'Masquer l\'aperçu'})</script>
 </body>
 </html>
