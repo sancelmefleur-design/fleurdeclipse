@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fleur Sancelme</title>
-<meta name="claude:search" content="Page personnelle d'autrice et de podcasteuse qui rassemble les épisodes de ses podcasts, un lien vers sa chaîne YouTube et ses livres publiés avec leurs couvertures, classés par genre avec renvoi vers la librairie en ligne. Bandeau indigo avec une illustration en arche d'une femme sur un rocher dans les vagues, puis sections Écouter, Regarder et Lire.">
+<meta name="claude:search" content="Page personnelle d'autrice et de podcasteuse qui rassemble les épisodes de ses podcasts, un lien vers sa chaîne YouTube et ses livres publiés avec leurs couvertures, classés par genre avec renvoi vers la librairie en ligne. Barre de recherche par mots clés. Bandeau indigo avec une illustration en arche d'une femme sur un rocher dans les vagues, puis sections Écouter, Regarder et Lire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
@@ -86,7 +86,7 @@ footer .btn.ghost{color:var(--deepink);border-color:#6d4a82}
 footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 .adult{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
 .adult summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:18px}
-.adult summary span{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#7560b8;color:#fff}
+.adult summary .tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#7560b8;color:#fff}
 .yt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;text-decoration:none;max-width:900px}
 .yt h3{font-size:clamp(26px,3vw,34px);margin-bottom:6px}.yt p{margin:0 0 16px;color:var(--soft)}
 .yt:hover .thumb i{transform:scale(1.1)}
@@ -98,6 +98,15 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 .cover.img{display:block;width:100%;height:auto;aspect-ratio:148/210;object-fit:cover;padding:0}
 .book{grid-template-columns:140px minmax(0,1fr)}
 .bk em{font-style:normal;font-size:14px;color:var(--soft)}
+.search{padding-block:20px;background:var(--card);border-bottom:1px solid var(--line)}
+.search label{display:block;font-weight:600;margin-bottom:8px}
+.sbox{position:relative;max-width:720px}
+.sbox svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--soft)}
+.sbox input{width:100%;min-height:52px;font:16px "Work Sans",sans-serif;padding:0 16px 0 48px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.sbox input:focus{outline:3px solid #7560b8;outline-offset:1px}
+.search .note{margin:8px 0 0}
+.ep.none{display:block;color:var(--soft)}
+[hidden]{display:none!important}
 @media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{justify-self:center;width:min(100%,340px)}}
 @media(max-width:600px){.yt{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.ep{grid-template-columns:minmax(0,1fr)}.ep .act{display:flex;align-items:center;gap:12px}.book{grid-template-columns:88px minmax(0,1fr)}nav ul{gap:0 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -119,12 +128,18 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
   </div>
 </header>
 
+<div class="band search"><div class="wrap">
+  <label for="q">Rechercher</label>
+  <div class="sbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="Un épisode, une vidéo, un livre : amour, Vietnam, italien…"></div>
+  <p id="qn" class="note" aria-live="polite"></p>
+</div></div>
+
 <section class="band" id="ecouter">
   <div class="wrap">
     <div class="sec-head"><h2>Écouter</h2><div class="tabs" id="tabs"></div></div>
     <ul class="eps" id="eps"></ul>
     <p style="margin-top:20px"><a class="btn ghost" href="https://podcasters.spotify.com/pod/show/leschosesdelavie" rel="noopener">Tous les épisodes</a></p>
-    <details class="adult"><summary><b>Explicite !</b>, pour s'endormir sous les étoiles <span>Pour adultes</span></summary>
+    <details class="adult"><summary><b>Explicite !</b>, pour s'endormir sous les étoiles<span id="nb2"></span> <span class="tag">Pour adultes</span></summary>
       <p class="note">Récits intimes et sensuels sur les émotions, le désir et les rencontres.</p>
       <ul class="eps" id="eps2"></ul>
       <p style="margin-top:20px"><a class="btn ghost" href="https://podcasters.spotify.com/pod/show/fleur-sancelme" rel="noopener">Tous les épisodes</a></p>
@@ -182,14 +197,32 @@ const eps2=[
 ];
 const tabs=document.getElementById('tabs');tabs.remove();
 const row=e=>`<li class="ep"><time datetime="${esc(e.d)}">${esc(fmt(e.d))}</time><div><h3>${esc(e.t)}</h3>${e.x?`<p>${esc(e.x)}</p>`:''}</div><div class="act"><span class="dur">${esc(e.m)}</span><a class="btn" href="${esc(e.u)}" rel="noopener">${play}Écouter</a></div></li>`;
-document.getElementById('eps').innerHTML=eps.map(row).join('');
-document.getElementById('eps2').innerHTML=eps2.map(row).join('');
 const vidRow=v=>`<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" rel="noopener"><div class="thumb" style="background:#262056 url('https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg') center/cover"><i><svg viewBox="0 0 14 14" width="18" height="18" style="color:#262056;margin-left:3px"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg></i></div><h3>${esc(v.t)}</h3><p>${esc(fmt(v.d))}</p></a>`;
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let E=eps,E2=eps2,V=[];
+const qi=document.getElementById('q'),qn=document.getElementById('qn');
+const hit=(txt,ws)=>{const n=norm(txt);return ws.every(w=>n.includes(w))};
+const empty=m=>`<li class="ep none">${m}</li>`;
+const render=()=>{
+ const ws=norm(qi.value).split(/\s+/).filter(Boolean),on=ws.length>0;
+ const f=(l,k)=>on?l.filter(o=>hit(Object.values(o).join(' '),ws)):l.slice(0,k);
+ const a=f(E,6),b=f(E2,6),v=f(V,6);
+ document.getElementById('eps').innerHTML=a.length?a.map(row).join(''):empty('Aucun épisode ne correspond.');
+ document.getElementById('eps2').innerHTML=b.length?b.map(row).join(''):empty('Aucun épisode ne correspond.');
+ document.getElementById('nb2').textContent=on?` (${b.length})`:'';
+ document.getElementById('vids').innerHTML=v.length?v.map(vidRow).join(''):(on&&V.length?'<p class="note">Aucune vidéo ne correspond.</p>':'');
+ let nl=0;
+ document.querySelectorAll('.gb').forEach(g=>{let c=0;g.querySelectorAll('[data-s]').forEach(x=>{const ok=!on||hit(x.dataset.s,ws);x.hidden=!ok;if(ok)c++});g.hidden=c===0;nl+=c});
+ document.getElementById('nolivre').hidden=!(on&&nl===0);
+ qn.textContent=on?`${a.length+b.length} épisode${a.length+b.length>1?'s':''}, ${v.length} vidéo${v.length>1?'s':''}, ${nl} livre${nl>1?'s':''}`:'';
+};
+qi.addEventListener('input',render);
 fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d)return;
- if(d.eps&&d.eps.length)document.getElementById('eps').innerHTML=d.eps.map(row).join('');
- if(d.eps2&&d.eps2.length)document.getElementById('eps2').innerHTML=d.eps2.map(row).join('');
- if(d.vids&&d.vids.length)document.getElementById('vids').innerHTML=d.vids.map(vidRow).join('');
+ if(d.eps&&d.eps.length)E=d.eps;
+ if(d.eps2&&d.eps2.length)E2=d.eps2;
+ if(d.vids&&d.vids.length)V=d.vids;
+ render();
 }).catch(()=>{});
 
 const B='https://www.thebookedition.com/fr/';
@@ -219,10 +252,11 @@ const genres=[
 const cov=(t,c)=>X[t]?`<img class="cover img" src="couv/${X[t][0]}.jpg" alt="Couverture de ${esc(t)}" loading="lazy">`:`<div class="cover" style="background:${c}"><b>${esc(t)}</b><small>Fleur Sancelme</small></div>`;
 document.getElementById('books').outerHTML=genres.map(([g,cs,l])=>{
  const f=l.filter(b=>X[b[0]]),r=l.filter(b=>!X[b[0]]);
- return `<h3 class="genre">${esc(g)}</h3>`+
- (f.length?`<div class="books">${f.map(([t,p,pr])=>`<article class="book"><a href="${B}${esc(p)}.html" rel="noopener">${cov(t)}</a><div><h3>${esc(t)}</h3><p class="meta">${X[t][2]?esc(X[t][2])+', ':''}${esc(pr)}</p><p>${esc(X[t][1])}</p><div class="links"><a class="btn" href="${B}${esc(p)}.html" rel="noopener">Commander</a></div></div></article>`).join('')}</div>`:'')+
- (r.length?`<div class="shelf"${f.length?' style="margin-top:28px"':''}>${r.map(([t,p,pr],i)=>`<a class="bk" href="${B}${esc(p)}.html" rel="noopener">${cov(t,cs[(i+f.length)%cs.length])}<em>${esc(pr)}</em></a>`).join('')}</div>`:'');
-}).join('');
+ return `<div class="gb"><h3 class="genre">${esc(g)}</h3>`+
+ (f.length?`<div class="books">${f.map(([t,p,pr])=>`<article class="book" data-s="${esc(g+' '+t+' '+X[t][1]+' '+(X[t][2]||''))}"><a href="${B}${esc(p)}.html" rel="noopener">${cov(t)}</a><div><h3>${esc(t)}</h3><p class="meta">${X[t][2]?esc(X[t][2])+', ':''}${esc(pr)}</p><p>${esc(X[t][1])}</p><div class="links"><a class="btn" href="${B}${esc(p)}.html" rel="noopener">Commander</a></div></div></article>`).join('')}</div>`:'')+
+ (r.length?`<div class="shelf"${f.length?' style="margin-top:28px"':''}>${r.map(([t,p,pr],i)=>`<a class="bk" data-s="${esc(g+' '+t)}" href="${B}${esc(p)}.html" rel="noopener">${cov(t,cs[(i+f.length)%cs.length])}<em>${esc(pr)}</em></a>`).join('')}</div>`:'')+'</div>';
+}).join('')+'<p class="note" id="nolivre" hidden>Aucun livre ne correspond.</p>';
+render();
 
 
 }

@@ -7,7 +7,7 @@ PODCASTS = {
     "eps2": "https://anchor.fm/s/113277e8c/podcast/rss",
 }
 YOUTUBE = "https://www.youtube.com/feeds/videos.xml?channel_id=UCebon56u9TlyAawzvVCnc8A"
-N_EPS, N_VIDS = 6, 6
+N_EPS, N_VIDS = 1000, 15  # tout garder : la recherche porte sur l'ensemble
 NS = {"itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd",
       "atom": "http://www.w3.org/2005/Atom",
       "yt": "http://www.youtube.com/xml/schemas/2015",
