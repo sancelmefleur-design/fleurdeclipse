@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.essai.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,5 +30,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Laisser GitHub enregistrer l'archive
+        run: sleep 20
+      - id: essai
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Attendre avant un second essai
+        if: steps.essai.outcome == 'failure'
+        run: sleep 60
       - id: deployment
+        if: steps.essai.outcome == 'failure'
         uses: actions/deploy-pages@v4
