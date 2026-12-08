@@ -266,19 +266,22 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 
 <section class="band" id="manger" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Manger mieux</h2><p class="note" style="margin:8px 0 0">Composer un plat équilibré, sans recette.</p></div></div>
+    <div class="sec-head"><div><h2><button type="button" class="tog" aria-expanded="false" aria-controls="manger-corps">Manger mieux <span aria-hidden="true">▸</span></button></h2><p class="note" style="margin:8px 0 0">Composer un plat équilibré, sans recette.</p></div></div>
+    <div id="manger-corps" hidden>
     <div style="max-width:760px">
       <p>Ce tableau sert à composer facilement un plat complet et équilibré, sans avoir besoin de suivre une recette. Chaque colonne correspond à une famille d'aliments : féculents, légumes, protéines végétales, élément gras ou crémeux, élément fort en goût, épices. On y ajoute si on veut un accompagnement, une viande ou un poisson, et une boisson. Il suffit de piocher dans chaque colonne en suivant la consigne indiquée en haut (un seul aliment, ou plusieurs), et le tout forme un repas qui apporte de l'énergie, des fibres, des protéines et du goût.</p>
       <p>C'est pratique quand on manque d'idées, pour cuisiner avec ce qu'il reste dans le frigo, ou pour varier ses menus de la semaine sans se prendre la tête. Par exemple : riz, carottes et courgettes, lentilles corail, lait de coco, une touche de miel, curcuma et cumin, et on obtient un curry doux.</p>
     </div>
     <div class="links" style="margin-top:16px"><button type="button" class="btn ghost" data-apercu="apercu" aria-expanded="false">Aperçu</button><a class="btn" href="fiches/plats-tout-public.pdf" download="Plats tout public.pdf">Télécharger le tableau (PDF)</a></div>
     <div id="apercu" hidden style="margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="fiches/plats-tout-public.jpg" alt="Tableau pour composer un plat équilibré : une colonne par famille d'aliments" loading="lazy" style="display:block;width:100%;height:auto"></div>
+    </div>
   </div>
 </section>
 
 <section class="band" id="budget" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Mieux gérer son budget</h2><p class="note" style="margin:8px 0 0">Un tableau pour prévoir son année et suivre ses dépenses mois par mois.</p></div></div>
+    <div class="sec-head"><div><h2><button type="button" class="tog" aria-expanded="false" aria-controls="budget-corps">Mieux gérer son budget <span aria-hidden="true">▸</span></button></h2><p class="note" style="margin:8px 0 0">Un tableau pour prévoir son année et suivre ses dépenses mois par mois.</p></div></div>
+    <div id="budget-corps" hidden>
     <div class="budget" style="max-width:760px">
       <h3>À quoi sert ce tableau</h3>
       <p>Il permet de préparer son budget de l'année, mois par mois, puis de comparer chaque mois ce qui était prévu avec ce qui s'est réellement passé. On voit ainsi tout de suite les postes qui dérapent, les mois difficiles et ce qu'on arrive vraiment à mettre de côté.</p>
@@ -289,6 +292,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
     </div>
     <div class="links" style="margin-top:16px"><button type="button" class="btn ghost" data-apercu="apercu-budget" aria-expanded="false">Aperçu</button><a class="btn" href="fiches/budget-2027-vierge.xlsx" download="Budget 2027 vierge.xlsx">Télécharger le tableau (Excel)</a></div>
     <div id="apercu-budget" hidden style="margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:auto;background:#fff"><img src="fiches/budget-2027-apercu.jpg" alt="Aperçu du tableau de budget 2027 : une ligne par poste, deux colonnes Prévu et Réel par mois, puis les totaux et la synthèse" loading="lazy" style="display:block;width:100%;min-width:900px;height:auto"></div>
+    </div>
   </div>
 </section>
 
@@ -466,6 +470,6 @@ render();
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;const r=b.closest('.book').querySelector('.resume');const o=r.hidden;r.hidden=!o;b.closest('.book').classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Masquer le résumé':'Résumé détaillé'})</script>
 <script>document.querySelectorAll('[data-apercu]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.apercu);d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden);b.textContent=d.hidden?'Aperçu':'Masquer l\'aperçu'}))</script>
-<script>document.querySelectorAll('.tog').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.getAttribute('aria-controls'));c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}));document.querySelectorAll('a[href="#sante"]').forEach(l=>l.addEventListener('click',()=>{const b=document.querySelector('#sante .tog');if(b.getAttribute('aria-expanded')=='false')b.click()}))</script>
+<script>document.querySelectorAll('.tog').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.getAttribute('aria-controls'));c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}));document.querySelectorAll('nav a[href^="#"]').forEach(l=>l.addEventListener('click',()=>{const b=document.querySelector(l.getAttribute('href')+' .tog');if(b&&b.getAttribute('aria-expanded')=='false')b.click()}))</script>
 </body>
 </html>
