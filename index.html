@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fleur Sancelme</title>
-<meta name="claude:search" content="Page personnelle d'autrice et de podcasteuse qui rassemble les épisodes de ses podcasts, un lien vers sa chaîne YouTube et ses livres publiés avec leurs couvertures, classés par genre avec renvoi vers la librairie en ligne. Barre de recherche par mots clés, questions fréquentes et formulaire de contact. Bandeau indigo avec une illustration en arche d'une femme sur un rocher dans les vagues, puis sections Écouter, Regarder et Lire.">
+<meta name="claude:search" content="Page personnelle d'autrice et de podcasteuse qui rassemble les épisodes de ses podcasts, un lien vers sa chaîne YouTube et ses livres publiés avec leurs couvertures, classés par genre avec renvoi vers la librairie en ligne. Présentation avec portrait, barre de recherche par mots clés, questions fréquentes et formulaire de contact. Bandeau indigo avec une illustration en arche d'une femme sur un rocher dans les vagues, puis sections Écouter, Regarder et Lire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
@@ -128,6 +128,16 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 .form .btn{margin-top:20px;align-self:flex-start;border:0;font:600 16px "Work Sans",sans-serif;cursor:pointer}
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .form .ok{background:#7560b8;color:#fff;padding:12px 14px;border-radius:8px;margin:0 0 8px}
+.qui{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.4fr);gap:32px 56px;align-items:start}
+.qui img{width:100%;height:auto;border-radius:12px;display:block}
+.qui h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:12px}
+.qui .lead{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.25;color:#7560b8;margin:0 0 16px}
+.qui p{max-width:68ch}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sub span{font-weight:600;margin-right:4px}
+.mentions{margin-top:24px;font-size:14px;color:#d9d2ef}
+.mentions summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:#fff}
+.mentions h3{font-size:18px;color:#fff;margin:18px 0 6px}.mentions p{margin:0 0 8px;max-width:80ch}.mentions a{color:#fff}
+@media(max-width:720px){.qui{grid-template-columns:minmax(0,1fr)}.qui img{max-width:360px}}
 @media(max-width:720px){.faq{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{justify-self:center;width:min(100%,340px)}}
 @media(max-width:600px){.yt{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.ep{grid-template-columns:minmax(0,1fr)}.ep .act{display:flex;align-items:center;gap:12px}.book{grid-template-columns:88px minmax(0,1fr)}nav ul{gap:0 16px}}
@@ -138,7 +148,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li><li><a href="#feuilleter">Feuilleter</a></li><li><a href="#interventions">Interventions</a></li><li><a href="#faq">FAQ</a></li></ul></div></nav>
+<nav><div class="wrap"><b>Fleur d'éclipse</b><ul><li><a href="#qui">Qui suis-je</a></li><li><a href="#ecouter">Écouter</a></li><li><a href="#regarder">Regarder</a></li><li><a href="#lire">Lire</a></li><li><a href="#feuilleter">Feuilleter</a></li><li><a href="#interventions">Interventions</a></li><li><a href="#faq">FAQ</a></li></ul></div></nav>
 
 <header class="band hero">
   <div class="wrap">
@@ -150,6 +160,21 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
   </div>
 </header>
 
+<section class="band" id="qui">
+  <div class="wrap qui">
+    <img src="fleur.jpg" alt="Portrait de Fleur Sancelme, souriante, en noir et blanc" width="720" height="720" loading="lazy">
+    <div>
+      <h2>Qui suis-je ?</h2>
+      <p class="lead">Architecte, autrice, podcasteuse et autrice de chansons.</p>
+      <p>De l'architecture au grand territoire, j'aide les collectivités à construire des futurs habitables et désirables.</p>
+      <p>Architecte D.E. spécialisée en aménagement et stratégies territoriales, j’ai élargi ma pratique à l'urbanisme et aux politiques publiques. Deux approches complémentaires qui me permettent de lire les territoires à toutes les échelles : de la pièce au paysage, du projet au programme, du quotidien aux grandes transformations.</p>
+      <p>J'accompagne aujourd'hui les collectivités qui souhaitent faire évoluer leur projet de territoire face aux enjeux climatiques. Études, expertises, expérimentations, balades sensibles, mises en récits, ateliers, formations, séminaires, enquêtes ou entretiens : les formats s'adaptent aux besoins et aux contextes. L'objectif reste le même : mettre autour de la table celles et ceux qui font et vivent le territoire (élus, techniciens, habitants, associations, partenaires institutionnels et financiers) pour faire émerger des réponses ancrées dans le réel.</p>
+      <p><b>Ce qui me distingue :</b> une capacité à lire un lieu et à comprendre son contexte politique, à penser la forme autant que les usages et à partir de ce qui existe déjà pour imaginer ce qui pourrait advenir.</p>
+      <p><b>Ce qui m'anime :</b> écouter, transmettre, sensibiliser et mettre en mouvement. Dessiner des futurs possibles, puis construire avec les acteurs du territoire les trajectoires pour les rendre concrets, des futurs capables de répondre au climat de demain tout en améliorant les conditions de vie d'aujourd'hui.</p>
+    </div>
+  </div>
+</section>
+
 <div class="band search"><div class="wrap">
   <label for="q">Rechercher</label>
   <div class="sbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="Un épisode, une vidéo, un livre : amour, Vietnam, italien…"></div>
@@ -158,7 +183,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 
 <section class="band" id="ecouter">
   <div class="wrap">
-    <div class="sec-head"><h2>Écouter</h2><div class="tabs" id="tabs"></div></div>
+    <div class="sec-head"><h2>Écouter</h2><div class="tabs" id="tabs"></div><div class="links sub"><span>S'abonner :</span><a class="btn" href="https://open.spotify.com/show/7MQSwfiglvcyXn670qoLCy" rel="noopener">Spotify</a><a class="btn" href="https://podcasts.apple.com/fr/podcast/les-choses-de-la-vie/id1557597671" rel="noopener">Apple Podcasts</a><a class="btn" href="https://www.youtube.com/@Fleur.leschosesdelavie" rel="noopener">YouTube</a></div></div>
     <ul class="eps" id="eps"></ul>
     <p style="margin-top:20px"><a class="btn ghost" href="https://podcasters.spotify.com/pod/show/leschosesdelavie" rel="noopener">Tous les épisodes</a></p>
     <details class="adult"><summary><b>Explicite !</b>, pour s'endormir sous les étoiles<span id="nb2"></span> <span class="tag">Pour adultes</span></summary>
@@ -188,7 +213,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
 <section class="band" id="feuilleter">
   <div class="wrap">
     <div class="sec-head"><div><h2>Feuilleter</h2><p class="note" style="margin:8px 0 0">Architecture et territoires : mes travaux, à lire en ligne.</p></div><div class="links"><a class="btn ghost" href="https://www.calameo.com/accounts/4571855" rel="noopener">Toutes mes publications Calaméo</a><a class="btn ghost" href="https://doc.cerema.fr/search.aspx?SC=PARTOUT&amp;QUERY=fleur+sancelme&amp;QUERY_LABEL=#/Search/(query:(InitialSearch:!t,Page:0,PageRange:3,QueryString:'fleur%20sancelme',ResultSize:-1,ScenarioCode:PARTOUT,SearchContext:0,SearchLabel:''))" rel="noopener">Toutes mes publications CeremaDoc</a></div></div>
-    <h3 class="genre">Études Cerema</h3><div class="docs"><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/620289/action-coeur-de-ville-deuxieme-phase-acv2-resilience-redaction-d-un-referentiel-de-mesures-d-adaptat" rel="noopener"><div><h3>Action Cœur de Ville 2</h3><p class="meta">Étude Cerema</p><p>Résilience : rédaction d&#x27;un référentiel de mesures d&#x27;adaptation.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/605826/accompagnement-pvd-de-saint-mihiel-55-actualisation-du-projet-de-territoire-et-approfondissement-des" rel="noopener"><div><h3>Saint-Mihiel (55)</h3><p class="meta">Étude Cerema</p><p>Petites villes de demain : actualisation du projet de territoire.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/607577/accompagnement-des-petites-villes-de-demain-pvd-de-vaucouleurs-55-reamenagement-de-la-rue-jeanne-d-a" rel="noopener"><div><h3>Vaucouleurs (55)</h3><p class="meta">Étude Cerema</p><p>Petites villes de demain : réaménagement de la rue Jeanne d&#x27;Arc.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/607521/accompagnement-de-bar-le-duc-55-preconisations-pour-l-elaboration-du-plan-guide-d-amenagement-de-la-" rel="noopener"><div><h3>Bar-le-Duc (55)</h3><p class="meta">Étude Cerema</p><p>Préconisations pour l&#x27;élaboration du plan guide d&#x27;aménagement.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/604118/accompagnement-petites-villes-de-demain-de-vendeuvre-sur-barse-10-actualisation-des-orientations-du-" rel="noopener"><div><h3>Vendeuvre-sur-Barse (10)</h3><p class="meta">Étude Cerema</p><p>Petites villes de demain : actualisation des orientations.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/595894/pvd-blancs-coteaux-agglomeration-d-epernay-coteaux-et-plaine-de-champagne-51" rel="noopener"><div><h3>Blancs-Coteaux (51)</h3><p class="meta">Étude Cerema</p><p>Petites villes de demain, agglomération d&#x27;Épernay, Coteaux et Plaine de Champagne.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/604212/etude-ilot-de-chaleur-urbain-pour-la-communaute-urbaine-du-grand-reims-phase-2-accompagnement-a-la-d" rel="noopener"><div><h3>Grand Reims (51)</h3><p class="meta">Étude Cerema</p><p>Étude îlot de chaleur urbain, phase 2 : accompagnement de la communauté urbaine.</p></div><span class="btn">Lire l'étude</span></a></div>
+    <h3 class="genre">Études Cerema</h3><div class="docs"><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/620289/action-coeur-de-ville-deuxieme-phase-acv2-resilience-redaction-d-un-referentiel-de-mesures-d-adaptat" rel="noopener"><div><h3>Thionville (57), Action Cœur de Ville 2</h3><p class="meta">Étude Cerema</p><p>Résilience : rédaction d&#x27;un référentiel de mesures d&#x27;adaptation.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/605826/accompagnement-pvd-de-saint-mihiel-55-actualisation-du-projet-de-territoire-et-approfondissement-des" rel="noopener"><div><h3>Saint-Mihiel (55)</h3><p class="meta">Étude Cerema</p><p>Petites villes de demain : actualisation du projet de territoire.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/607577/accompagnement-des-petites-villes-de-demain-pvd-de-vaucouleurs-55-reamenagement-de-la-rue-jeanne-d-a" rel="noopener"><div><h3>Vaucouleurs (55)</h3><p class="meta">Étude Cerema</p><p>Petites villes de demain : réaménagement de la rue Jeanne d&#x27;Arc.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/607521/accompagnement-de-bar-le-duc-55-preconisations-pour-l-elaboration-du-plan-guide-d-amenagement-de-la-" rel="noopener"><div><h3>Bar-le-Duc (55)</h3><p class="meta">Étude Cerema</p><p>Préconisations pour l&#x27;élaboration du plan guide d&#x27;aménagement.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/604118/accompagnement-petites-villes-de-demain-de-vendeuvre-sur-barse-10-actualisation-des-orientations-du-" rel="noopener"><div><h3>Vendeuvre-sur-Barse (10)</h3><p class="meta">Étude Cerema</p><p>Petites villes de demain : actualisation des orientations.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/595894/pvd-blancs-coteaux-agglomeration-d-epernay-coteaux-et-plaine-de-champagne-51" rel="noopener"><div><h3>Blancs-Coteaux (51)</h3><p class="meta">Étude Cerema</p><p>Petites villes de demain, agglomération d&#x27;Épernay, Coteaux et Plaine de Champagne.</p></div><span class="btn">Lire l'étude</span></a><a class="doc" href="https://doc.cerema.fr/Default/doc/SYRACUSE/604212/etude-ilot-de-chaleur-urbain-pour-la-communaute-urbaine-du-grand-reims-phase-2-accompagnement-a-la-d" rel="noopener"><div><h3>Grand Reims (51)</h3><p class="meta">Étude Cerema</p><p>Étude îlot de chaleur urbain, phase 2 : accompagnement de la communauté urbaine.</p></div><span class="btn">Lire l'étude</span></a></div>
     <h3 class="genre">Parcours d'architecte</h3><div class="docs"><a class="doc" href="https://www.calameo.com/books/0045718558cb55f7702d6" rel="noopener"><div><h3>Book d&#x27;architecte</h3><p class="meta">2018, 31 p.</p><p>Mes projets et références, Fleur Sancelme, architecte D.E.</p></div><span class="btn">Lire la publication</span></a><a class="doc" href="https://www.calameo.com/books/004571855c9e4c51380ec" rel="noopener"><div><h3>Perspectives d&#x27;ambiances</h3><p class="meta">2017, 16 p.</p><p>Projet de fin d&#x27;études (M2 ETEH, ENSACF) : le centre de formation La Traversée, au Rozier-Coren.</p></div><span class="btn">Lire la publication</span></a><a class="doc" href="https://www.calameo.com/books/0045718550a5841cd809e" rel="noopener"><div><h3>Architectes et promoteurs</h3><p class="meta">2017, 174 p.</p><p>Mémoire de master : comment la négociation entre architectes et promoteurs pèse sur la qualité des logements contemporains.</p></div><span class="btn">Lire la publication</span></a><a class="doc" href="https://www.calameo.com/books/0045718551b917b0d6cf0" rel="noopener"><div><h3>La co-conception en architecture</h3><p class="meta">2017, 34 p.</p><p>Mémoire de recherche, à partir du centre de ressources d&#x27;un CFA au Rozier-Coren.</p></div><span class="btn">Lire la publication</span></a><a class="doc" href="https://www.calameo.com/books/004571855bf65430841da" rel="noopener"><div><h3>Villes petites et moyennes</h3><p class="meta">2018, 114 p.</p><p>Rapport de stage (M2 GTDL) à La Motrice, paysage et urbanisme : études et projets d&#x27;aménagement.</p></div><span class="btn">Lire la publication</span></a></div>
   </div>
 </section>
@@ -226,6 +251,7 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
       <input type="hidden" name="_template" value="table">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Envoyer</button>
+      <p class="note" style="margin:12px 0 0">Tes données servent uniquement à te répondre. <a href="#mentions" class="lm2">En savoir plus</a>.</p>
     </form>
   </div>
 </section>
@@ -243,7 +269,22 @@ footer .btn:not(.ghost){background:#c9bfe6;color:#262056}
   <div class="wrap foot2">
     <p>Dernière mise à jour : décembre 2026</p>
     <p>Contact : <a href="https://www.instagram.com/fleur.leschosesdelavie/" rel="noopener">Instagram</a> et <a href="https://www.linkedin.com/in/fleur-sancelme/" rel="noopener">LinkedIn</a></p>
+    <p><a href="#mentions" id="lm">Mentions légales et données personnelles</a></p>
   </div>
+  <details class="wrap mentions" id="mentions">
+    <summary>Mentions légales et données personnelles</summary>
+    <h3>Éditrice du site</h3>
+    <p>Fleur Sancelme, personne physique. Contact : par le <a href="#faq">formulaire de contact</a>. Directrice de la publication : Fleur Sancelme.</p>
+    <h3>Hébergement</h3>
+    <p>GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, <a href="https://github.com" rel="noopener">github.com</a>.</p>
+    <p>Mentions établies en application de l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), dans sa rédaction issue de la loi n° 2024-449 du 21 mai 2024.</p>
+    <h3>Données personnelles</h3>
+    <p>Le formulaire de contact recueille ton nom, ton adresse mail et ton message, dans le seul but de te répondre. Ces données sont transmises par le service FormSubmit à la boîte mail de Fleur Sancelme, responsable du traitement. Elles ne sont ni vendues, ni cédées, ni utilisées à d'autres fins, et sont conservées le temps de l'échange, puis supprimées au plus tard trois ans après le dernier contact. Les services utilisés (FormSubmit, GitHub, Google Fonts pour les polices, YouTube pour les vignettes vidéo) peuvent traiter des données techniques, comme l'adresse IP, en dehors de l'Union européenne.</p>
+    <p>Conformément au règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, tu peux demander l'accès, la rectification ou l'effacement de tes données, ou t'opposer à leur traitement, par le formulaire de contact. Tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.</p>
+    <p>Ce site ne dépose aucun cookie de mesure d'audience ni de publicité.</p>
+    <h3>Crédits</h3>
+    <p>Illustration de la bannière : Yoann d'Orlandi (pleutre_art). Textes, couvertures et contenus : Fleur Sancelme, tous droits réservés.</p>
+  </details>
 </footer>
 
 <script>
@@ -289,6 +330,9 @@ const render=()=>{
  qn.textContent=on?`${a.length+b.length} épisode${a.length+b.length>1?'s':''}, ${v.length} vidéo${v.length>1?'s':''}, ${nl} livre${nl>1?'s':''}`:'';
 };
 qi.addEventListener('input',render);
+const openM=()=>{const m=document.getElementById('mentions');m.open=true;m.scrollIntoView()};
+document.querySelectorAll('#lm,.lm2').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();openM()}));
+if(location.hash==='#mentions')openM();
 if(location.hash==='#merci'){document.getElementById('merci').hidden=false;document.getElementById('faq').scrollIntoView()}
 const fo=document.getElementById('f-objet');fo.addEventListener('change',()=>{document.getElementById('f-subj').value='fleurdeclipse.com : '+(fo.value||'nouveau message')});
 fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{

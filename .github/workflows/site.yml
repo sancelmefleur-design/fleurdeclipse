@@ -26,7 +26,7 @@ jobs:
       - name: Relire les flux RSS
         run: python build.py
       - name: Préparer le site
-        run: mkdir _site && cp -r index.html banniere.jpg couv data.json _site/
+        run: mkdir _site && cp -r index.html banniere.jpg fleur.jpg couv data.json _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
